@@ -19,15 +19,15 @@ export function waLink(text: string) {
 export type Service = { slug: string; name: string; text: string; image?: string };
 
 export const SERVICES: Service[] = [
-  { slug: "profilaxie", name: "Profilaxie", text: "Sănătatea pe termen lung a dinților și a gingiilor poate fi menținută prin proceduri simple și regulate de igienă dentară." },
-  { slug: "ortodontie", name: "Ortodonție", text: "Prevenim și corectăm anomaliile dinților și ale maxilarelor, la copii și la adulți." },
-  { slug: "estetica", name: "Estetică dentară", text: "Tratamentele de estetică dentară sunt una dintre cele mai importante variabile pentru încrederea în sine." },
-  { slug: "pedodontie", name: "Pedodonție", text: "Tratamente terapeutice și preventive pentru copii și adolescenți, adaptate ritmului lor." },
-  { slug: "implant", name: "Implantologie", text: "Implanturile dentare sunt cea mai bună opțiune pentru înlocuirea dinților lipsă." },
-  { slug: "parodontologie", name: "Parodontologie", text: "Diagnosticul și tratamentul bolilor care afectează gingiile și țesuturile de susținere ale dintelui." },
-  { slug: "chirurgie", name: "Chirurgie dentară", text: "Restaurarea și corectarea dinților, gingiilor și maxilarelor prin intervenție chirurgicală." },
-  { slug: "protetica", name: "Protetică dentară", text: "Refacerea dinților prin lucrări fixe sau mobile: fațete, coroane, punți dentare și proteze." },
-  { slug: "endodontie", name: "Endodonție", text: "Vindecarea „interiorului dintelui”: camera pulpară, canalele și nervii, prin eliminarea infecției." },
+  { slug: "profilaxie", image: "/noal/NOAL-14FEB-97.jpg", name: "Profilaxie", text: "Sănătatea pe termen lung a dinților și a gingiilor poate fi menținută prin proceduri simple și regulate de igienă dentară." },
+  { slug: "ortodontie", image: "/noal/NOAL-14FEB-95.jpg", name: "Ortodonție", text: "Prevenim și corectăm anomaliile dinților și ale maxilarelor, la copii și la adulți." },
+  { slug: "estetica", image: "/noal/NOAL-14FEB-30.jpg", name: "Estetică dentară", text: "Tratamentele de estetică dentară sunt una dintre cele mai importante variabile pentru încrederea în sine." },
+  { slug: "pedodontie", image: "/noal/NOAL-14FEB-100.jpg", name: "Pedodonție", text: "Tratamente terapeutice și preventive pentru copii și adolescenți, adaptate ritmului lor." },
+  { slug: "implant", image: "/noal/NOAL-14FEB-111.jpg", name: "Implantologie", text: "Implanturile dentare sunt cea mai bună opțiune pentru înlocuirea dinților lipsă." },
+  { slug: "parodontologie", image: "/noal/NOAL-14FEB-57.jpg", name: "Parodontologie", text: "Diagnosticul și tratamentul bolilor care afectează gingiile și țesuturile de susținere ale dintelui." },
+  { slug: "chirurgie", image: "/noal/NOAL-14FEB-123.jpg", name: "Chirurgie dentară", text: "Restaurarea și corectarea dinților, gingiilor și maxilarelor prin intervenție chirurgicală." },
+  { slug: "protetica", image: "/noal/NOAL-14FEB-51.jpg", name: "Protetică dentară", text: "Refacerea dinților prin lucrări fixe sau mobile: fațete, coroane, punți dentare și proteze." },
+  { slug: "endodontie", image: "/noal/NOAL-14FEB-50.jpg", name: "Endodonție", text: "Vindecarea „interiorului dintelui”: camera pulpară, canalele și nervii, prin eliminarea infecției." },
 ];
 
 export type Doctor = { name: string; role: string; photo: string };
@@ -55,6 +55,7 @@ export const GALLERY = [
   { src: "/noal/NOAL-14FEB-100.jpg", alt: "Recepția clinicii Noal" },
   { src: "/noal/NOAL-14FEB-95.jpg", alt: "Unit dentar pregătit pentru pacient" },
   { src: "/noal/NOAL-14FEB-30.jpg", alt: "Instrumentar pentru estetică dentară" },
+  { src: "/noal/NOAL-14FEB-2.jpg", alt: "Intrarea în Noal Dental Clinic" },
 ];
 
 export const FAQ = [
@@ -89,11 +90,13 @@ export type Variant = {
   lead: string;
   image: string;
   wa: string;
+  accent: string;
 };
 
 export const VARIANTS: Record<string, Variant> = {
   default: {
     key: "default",
+    accent: "povestea ta",
     service: "Consultație",
     eyebrow: "Clinică stomatologică · Sector 3, București",
     title: "Zâmbetul din povestea ta",
@@ -103,15 +106,17 @@ export const VARIANTS: Record<string, Variant> = {
   },
   implant: {
     key: "implant",
+    accent: "planificat corect",
     service: "Implantologie",
     eyebrow: "Implantologie · Noal Dental Clinic",
     title: "Implant dentar, planificat corect de la prima consultație",
     lead: "Parodontologia, protetica și implantologia nu sunt capitole separate, ci etape așezate în aceeași logică medicală. Păstrăm ce poate fi păstrat și schimbăm doar ce e necesar.",
-    image: "/noal/NOAL-14FEB-51.jpg",
+    image: "/noal/NOAL-14FEB-111.jpg",
     wa: "Bună, aș dori o consultație pentru implant dentar.",
   },
   ortodontie: {
     key: "ortodontie",
+    accent: "la orice vârstă",
     service: "Ortodonție",
     eyebrow: "Ortodonție pentru copii și adulți",
     title: "Dinți aliniați, la orice vârstă",
@@ -121,6 +126,7 @@ export const VARIANTS: Record<string, Variant> = {
   },
   estetica: {
     key: "estetica",
+    accent: "ai încredere",
     service: "Estetică dentară",
     eyebrow: "Estetică dentară",
     title: "Un zâmbet în care ai încredere",
@@ -130,15 +136,17 @@ export const VARIANTS: Record<string, Variant> = {
   },
   profilaxie: {
     key: "profilaxie",
+    accent: "un control",
     service: "Profilaxie",
     eyebrow: "Igienizare și control",
     title: "Sănătatea dinților începe cu un control",
     lead: "Detartraj, igienizare profesională și un control atent, ca să menții dinții și gingiile sănătoase pe termen lung.",
-    image: "/noal/NOAL-14FEB-57.jpg",
+    image: "/noal/NOAL-14FEB-97.jpg",
     wa: "Bună, aș dori o programare pentru igienizare și control.",
   },
   pedodontie: {
     key: "pedodontie",
+    accent: "fără teamă",
     service: "Pedodonție",
     eyebrow: "Stomatologie pentru copii",
     title: "Prima vizită la dentist, fără teamă",
