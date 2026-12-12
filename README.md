@@ -1,19 +1,20 @@
-# Noal Dental Clinic: panou programări AI (demo)
+# Noal Dental Clinic: CRM cu asistent AI (demo de interfață)
 
-Demo web al panoului clinicii pentru asistentul AI de programări.
 Next.js (App Router) + Tailwind. Fără bază de date și fără apeluri API: toate datele sunt fictive, în memorie (`lib/data.ts`).
+Ceasul demo este fixat la luni, 14 decembrie 2026, 10:24. Clinica are un singur cabinet și un singur medic.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Apoi deschideți http://localhost:3000.
+Pagini:
+- **Azi**: indicatori, agenda zilei cu linia orei curente, „Acum în cabinet”, decizii pentru recepție, pipeline, ce a făcut asistentul.
+- **Lead-uri**: pipeline (Nou, În conversație, Programare propusă, Confirmat, Necesită recepție) sau listă, cu filtre. Click pe un lead deschide fișa: rezumatul asistentului, ce a aflat, programarea, pasul următor, istoricul. Conversațiile nu sunt afișate în CRM.
+- **Agendă**: săptămâna luni–vineri, 09:00–20:00, sau o zi în detaliu.
+- **Pacienți**: fișe, planuri de tratament, recall.
+- **Asistent AI**: canale, automatizări (comutatoare), limite fixe, jurnal.
+- **Rapoarte**: tendință săptămânală, surse, pâlnie cerere → vizită.
 
-- Sus: cereri, programări propuse, confirmate, timp mediu de răspuns.
-- Lead-uri cu filtre după sursă (Meta / Google / Site) și status.
-- Conversație în stil WhatsApp (doar citire) și detaliile programării.
-- „Confirmă programarea” pe lead-urile cu status „Programare propusă”: statusul devine „Confirmat”, asistentul trimite mesajul de confirmare, iar programarea apare în calendar.
-- Calendar săptămânal, luni–vineri, 9:00–20:00.
-
-Datele se resetează la reîncărcarea paginii.
+„Confirmă programarea” schimbă statusul în „Confirmat”, adaugă evenimentele în istoric și pune programarea în agendă.
+Căutare globală: ⌘K / Ctrl+K. Datele se resetează la reîncărcare.
