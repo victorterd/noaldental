@@ -7,7 +7,7 @@ export function cx(...c: (string | false | null | undefined)[]) {
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cx("rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(20,40,30,0.04)]", className)}>
+    <div className={cx("rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(16,40,70,0.05)]", className)}>
       {children}
     </div>
   );
@@ -62,7 +62,7 @@ export function SourceTag({ source, channel }: { source: Source; channel?: strin
 }
 
 const AVATAR_TONES = [
-  "bg-[#e3eee6] text-[#1d5a40]",
+  "bg-[#dcecfa] text-[#1a5f9e]",
   "bg-[#f3e7d3] text-[#80551a]",
   "bg-[#e2eaf5] text-[#2c5687]",
   "bg-[#efe4f2] text-[#6b3f80]",
@@ -87,7 +87,7 @@ export function AIChip({ label = "AI", className }: { label?: string; className?
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#e1f1e6] to-[#e7efe0] px-1.5 py-0.5 text-[10px] font-semibold text-forest-700 ring-1 ring-inset ring-forest-200",
+        "inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#e0f0fc] to-[#ebf4fb] px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 ring-1 ring-inset ring-brand-200",
         className,
       )}
     >
@@ -108,11 +108,11 @@ export function Button({
       type="button"
       {...props}
       className={cx(
-        "inline-flex items-center justify-center gap-1.5 rounded-xl font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600 disabled:opacity-50",
+        "inline-flex items-center justify-center gap-1.5 rounded-xl font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-600 disabled:opacity-50",
         size === "sm" ? "h-8 px-3 text-[12px]" : "h-10 px-4 text-[13px]",
-        variant === "primary" && "bg-forest-800 text-white hover:bg-forest-900",
-        variant === "secondary" && "bg-white text-ink ring-1 ring-inset ring-line hover:bg-cream-50",
-        variant === "ghost" && "text-muted hover:bg-cream-100 hover:text-ink",
+        variant === "primary" && "bg-brand-800 text-white hover:bg-brand-900",
+        variant === "secondary" && "bg-white text-ink ring-1 ring-inset ring-line hover:bg-soft-50",
+        variant === "ghost" && "text-muted hover:bg-soft-100 hover:text-ink",
         className,
       )}
     />
@@ -120,10 +120,10 @@ export function Button({
 }
 
 export function ScoreBar({ score }: { score: number }) {
-  const tone = score >= 80 ? "bg-forest-600" : score >= 55 ? "bg-[#c99a3a]" : "bg-stone-400";
+  const tone = score >= 80 ? "bg-brand-600" : score >= 55 ? "bg-[#c99a3a]" : "bg-stone-400";
   return (
     <span className="flex items-center gap-2" title={`Intenție de programare estimată: ${score}%`}>
-      <span className="h-1.5 w-12 overflow-hidden rounded-full bg-cream-200">
+      <span className="h-1.5 w-12 overflow-hidden rounded-full bg-soft-200">
         <span className={cx("block h-full rounded-full", tone)} style={{ width: `${score}%` }} />
       </span>
       <span className="text-[11px] tabular-nums text-muted">{score}%</span>

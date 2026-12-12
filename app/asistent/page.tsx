@@ -36,7 +36,7 @@ function Switch({ on, onClick, label }: { on: boolean; onClick: () => void; labe
       aria-checked={on}
       aria-label={label}
       onClick={onClick}
-      className={cx("relative h-6 w-11 shrink-0 rounded-full transition", on ? "bg-forest-600" : "bg-cream-300")}
+      className={cx("relative h-6 w-11 shrink-0 rounded-full transition", on ? "bg-brand-600" : "bg-soft-300")}
     >
       <span className={cx("absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all", on ? "left-[22px]" : "left-0.5")} />
     </button>
@@ -57,20 +57,20 @@ export default function Asistent() {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-[24px] bg-forest-900 p-6 text-white sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-forest-600/40 blur-3xl" />
+      <section className="relative overflow-hidden rounded-[24px] bg-brand-900 p-6 text-white sm:p-8">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-600/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-40 h-56 w-56 rounded-full bg-[#d08a1e]/20 blur-3xl" />
         <div className="relative flex flex-wrap items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-forest-500 to-forest-700 shadow-lg">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-lg">
               <Sparkles className="h-7 w-7" />
             </span>
             <div>
-              <p className="flex items-center gap-2 text-[13px] text-forest-200">
-                <span className="live-dot h-2 w-2 rounded-full bg-forest-500" /> Activ · 24/7
+              <p className="flex items-center gap-2 text-[13px] text-brand-200">
+                <span className="live-dot h-2 w-2 rounded-full bg-brand-500" /> Activ · 24/7
               </p>
               <h2 className="text-[22px] font-semibold">Asistentul de programări Noal</h2>
-              <p className="text-[14px] text-forest-100/80">
+              <p className="text-[14px] text-brand-100/80">
                 {active} din {automations.length} automatizări pornite · scrie scurt, cald, cu „dumneavoastră”
               </p>
             </div>
@@ -82,7 +82,7 @@ export default function Asistent() {
               ["Predate recepției", String(leads.filter((l) => l.status === "receptie").length)],
             ].map(([k, v]) => (
               <div key={k}>
-                <dt className="text-[12px] text-forest-200/80">{k}</dt>
+                <dt className="text-[12px] text-brand-200/80">{k}</dt>
                 <dd className="text-[26px] font-semibold tabular-nums">{v}</dd>
               </div>
             ))}
@@ -93,12 +93,12 @@ export default function Asistent() {
             const Icon = CHANNEL_ICON[i];
             return (
               <div key={c.name} className="flex items-center gap-3 rounded-2xl bg-white/[0.07] px-4 py-3 ring-1 ring-inset ring-white/10">
-                <Icon className="h-5 w-5 text-forest-200" />
+                <Icon className="h-5 w-5 text-brand-200" />
                 <div className="min-w-0">
                   <p className="truncate text-[13px] font-semibold">{c.name}</p>
-                  <p className="truncate text-[11px] text-forest-200/80">{c.stat}</p>
+                  <p className="truncate text-[11px] text-brand-200/80">{c.stat}</p>
                 </div>
-                <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-forest-500" title="Conectat" />
+                <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-brand-500" title="Conectat" />
               </div>
             );
           })}
@@ -114,7 +114,7 @@ export default function Asistent() {
                 <div className="min-w-0 flex-1">
                   <p className={cx("text-[14px] font-semibold", !a.on && "text-muted")}>{a.title}</p>
                   <p className="mt-0.5 text-[13px] text-muted">{a.desc}</p>
-                  <p className={cx("mt-1.5 text-[12px] font-medium", a.on ? "text-forest-700" : "text-muted")}>
+                  <p className={cx("mt-1.5 text-[12px] font-medium", a.on ? "text-brand-700" : "text-muted")}>
                     {a.on ? a.stat : "Oprită"}
                   </p>
                 </div>
@@ -129,8 +129,8 @@ export default function Asistent() {
             <CardHeader title="Limite fixe" subtitle="Reguli pe care asistentul nu le poate încălca." />
             <ul className="space-y-2 px-5 pb-5 pt-3">
               {GUARDRAILS.map((g) => (
-                <li key={g} className="flex gap-3 rounded-xl bg-cream-50 px-3.5 py-3 ring-1 ring-inset ring-line">
-                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest-600" />
+                <li key={g} className="flex gap-3 rounded-xl bg-soft-50 px-3.5 py-3 ring-1 ring-inset ring-line">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
                   <span className="text-[13px] leading-snug">{g}</span>
                 </li>
               ))}
@@ -147,7 +147,7 @@ export default function Asistent() {
                     <span
                       className={cx(
                         "grid h-7 w-7 shrink-0 place-items-center rounded-full",
-                        e.kind === "handoff" ? "bg-rose-50 text-rose-600" : "bg-forest-50 text-forest-700",
+                        e.kind === "handoff" ? "bg-rose-50 text-rose-600" : "bg-brand-50 text-brand-700",
                       )}
                     >
                       <Icon className="h-3.5 w-3.5" />

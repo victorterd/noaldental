@@ -21,8 +21,8 @@ import { CLINIC, STATUS, WEEK, formatDuration, hhmm } from "@/lib/data";
 import { AIChip, Avatar, Button, SourceTag, StatusPill, cx } from "../ui";
 
 const ACTOR = {
-  lead: { icon: User, cls: "bg-cream-100 text-muted", label: "Pacient" },
-  ai: { icon: Sparkles, cls: "bg-forest-50 text-forest-700", label: "Asistent AI" },
+  lead: { icon: User, cls: "bg-soft-100 text-muted", label: "Pacient" },
+  ai: { icon: Sparkles, cls: "bg-brand-50 text-brand-700", label: "Asistent AI" },
   staff: { icon: Headset, cls: "bg-[#f3e7d3] text-[#80551a]", label: "Recepție" },
   system: { icon: Info, cls: "bg-rose-50 text-rose-700", label: "Sistem" },
 };
@@ -45,15 +45,15 @@ export default function LeadDrawer() {
 
   return (
     <div className="fixed inset-0 z-[60]">
-      <div className="absolute inset-0 bg-forest-950/30 backdrop-blur-[2px]" onClick={closeLead} />
+      <div className="absolute inset-0 bg-brand-950/30 backdrop-blur-[2px]" onClick={closeLead} />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label={`Fișa lead-ului ${lead.name}`}
-        className="slide-in thin-scroll absolute inset-y-0 right-0 flex w-full max-w-[540px] flex-col overflow-y-auto bg-[#faf8f3] shadow-2xl"
+        className="slide-in thin-scroll absolute inset-y-0 right-0 flex w-full max-w-[540px] flex-col overflow-y-auto bg-[#f7fafd] shadow-2xl"
       >
         {/* Antet */}
-        <div className="sticky top-0 z-10 border-b border-line bg-[#faf8f3]/95 px-6 pb-4 pt-5 backdrop-blur">
+        <div className="sticky top-0 z-10 border-b border-line bg-[#f7fafd]/95 px-6 pb-4 pt-5 backdrop-blur">
           <div className="flex items-start gap-4">
             <Avatar name={lead.name} size={52} />
             <div className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export default function LeadDrawer() {
               type="button"
               onClick={closeLead}
               aria-label="Închide fișa"
-              className="grid h-9 w-9 place-items-center rounded-xl text-muted hover:bg-cream-100 hover:text-ink"
+              className="grid h-9 w-9 place-items-center rounded-xl text-muted hover:bg-soft-100 hover:text-ink"
             >
               <X className="h-5 w-5" />
             </button>
@@ -97,20 +97,20 @@ export default function LeadDrawer() {
 
         <div className="space-y-5 px-6 py-5">
           {/* Rezumat AI */}
-          <section className="rounded-2xl bg-gradient-to-br from-[#e6f1e9] via-[#eef4ea] to-[#f6f1e4] p-5 ring-1 ring-inset ring-forest-200/70">
+          <section className="rounded-2xl bg-gradient-to-br from-[#dff0fc] via-[#ecf6fd] to-[#f6fafe] p-5 ring-1 ring-inset ring-brand-200/70">
             <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-[13px] font-semibold text-forest-800">
+              <h3 className="flex items-center gap-2 text-[13px] font-semibold text-brand-800">
                 <Sparkles className="h-4 w-4" /> Rezumatul asistentului
               </h3>
-              <span className="text-[11px] text-forest-700/70">actualizat automat</span>
+              <span className="text-[11px] text-brand-700/70">actualizat automat</span>
             </div>
             <p className="mt-2.5 text-[14px] leading-relaxed text-ink">{lead.summary}</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-white/70 px-3 py-2.5">
                 <p className="text-[11px] text-muted">Intenție de programare</p>
                 <div className="mt-1.5 flex items-center gap-2">
-                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-cream-200">
-                    <span className="block h-full rounded-full bg-forest-600" style={{ width: `${lead.score}%` }} />
+                  <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-soft-200">
+                    <span className="block h-full rounded-full bg-brand-600" style={{ width: `${lead.score}%` }} />
                   </span>
                   <span className="text-[13px] font-semibold tabular-nums">{lead.score}%</span>
                 </div>
@@ -153,10 +153,10 @@ export default function LeadDrawer() {
             {a && day ? (
               <>
                 <div className="mt-3 flex items-center gap-4">
-                  <div className="grid w-16 shrink-0 place-items-center rounded-2xl bg-forest-900 py-2.5 text-white">
-                    <span className="text-[11px] uppercase tracking-wider text-forest-200">{day.short}</span>
+                  <div className="grid w-16 shrink-0 place-items-center rounded-2xl bg-brand-900 py-2.5 text-white">
+                    <span className="text-[11px] uppercase tracking-wider text-brand-200">{day.short}</span>
                     <span className="text-[24px] font-semibold leading-none">{day.date}</span>
-                    <span className="text-[10px] text-forest-200">dec.</span>
+                    <span className="text-[10px] text-brand-200">dec.</span>
                   </div>
                   <div>
                     <p className="text-[17px] font-semibold">{a.type}</p>
@@ -222,10 +222,10 @@ export default function LeadDrawer() {
           </section>
 
           {/* Pas următor */}
-          <section className="flex gap-3 rounded-2xl bg-forest-900 p-4 text-white">
-            <ArrowRight className="mt-0.5 h-5 w-5 shrink-0 text-forest-500" />
+          <section className="flex gap-3 rounded-2xl bg-brand-900 p-4 text-white">
+            <ArrowRight className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" />
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-wider text-forest-200">Pasul următor</p>
+              <p className="text-[12px] font-semibold uppercase tracking-wider text-brand-200">Pasul următor</p>
               <p className="mt-1 text-[14px] leading-relaxed">{lead.nextStep}</p>
             </div>
           </section>
@@ -239,7 +239,7 @@ export default function LeadDrawer() {
                 const Icon = A.icon;
                 return (
                   <li key={i} className={cx("relative flex gap-3", i === lead.timeline.length - 1 && lead.confirmedNow && "fade-up")}>
-                    <span className={cx("relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ring-4 ring-[#faf8f3]", A.cls)}>
+                    <span className={cx("relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ring-4 ring-[#f7fafd]", A.cls)}>
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="pt-1">

@@ -18,11 +18,11 @@ export function visualOf(a: Appt): Visual {
 }
 
 export const LEGEND: { v: Visual; label: string; swatch: string }[] = [
-  { v: "confirmat", label: "Confirmat", swatch: "bg-white ring-1 ring-inset ring-line border-l-[3px] border-forest-600" },
+  { v: "confirmat", label: "Confirmat", swatch: "bg-white ring-1 ring-inset ring-line border-l-[3px] border-brand-600" },
   { v: "propus", label: "Propus de AI · de confirmat", swatch: "bg-violet-50 border border-dashed border-violet-400" },
   { v: "neconfirmat", label: "Neconfirmat de pacient", swatch: "bg-amber-50 border-l-[3px] border-amber-500" },
   { v: "liber", label: "Loc liber oferit de AI", swatch: "hatch bg-white ring-1 ring-inset ring-line" },
-  { v: "incabinet", label: "În cabinet", swatch: "bg-forest-800" },
+  { v: "incabinet", label: "În cabinet", swatch: "bg-brand-800" },
 ];
 
 const HOURS = Array.from({ length: (DAY_END - DAY_START) / 60 + 1 }, (_, i) => DAY_START / 60 + i);
@@ -50,12 +50,12 @@ export function ApptBlock({
       className={cx(
         "absolute inset-x-1.5 overflow-hidden rounded-[10px] text-left transition",
         compact ? "px-2 py-1" : "px-3 py-1.5",
-        v === "confirmat" && "border-l-[3px] border-forest-600 bg-white ring-1 ring-inset ring-line",
+        v === "confirmat" && "border-l-[3px] border-brand-600 bg-white ring-1 ring-inset ring-line",
         v === "neconfirmat" && "border-l-[3px] border-amber-500 bg-amber-50/80 ring-1 ring-inset ring-amber-200/70",
         v === "propus" && "border border-dashed border-violet-400 bg-violet-50/80",
         v === "liber" && "hatch bg-white/60 ring-1 ring-inset ring-line",
-        v === "finalizat" && "bg-cream-100/80 text-muted",
-        v === "incabinet" && "bg-forest-800 text-white shadow-md",
+        v === "finalizat" && "bg-soft-100/80 text-muted",
+        v === "incabinet" && "bg-brand-800 text-white shadow-md",
         clickable && "cursor-pointer hover:shadow-md",
         a.id === highlightId && "pop-in ring-2 ring-[#d08a1e]",
       )}
@@ -63,19 +63,19 @@ export function ApptBlock({
     >
       <div className={cx("flex items-center gap-1.5", short && "h-full")}>
         {v === "finalizat" && <Check className="h-3 w-3 shrink-0" aria-label="Finalizat" />}
-        {v === "liber" && <Users className="h-3 w-3 shrink-0 text-forest-700" aria-hidden />}
+        {v === "liber" && <Users className="h-3 w-3 shrink-0 text-brand-700" aria-hidden />}
         <span
           className={cx(
             "truncate font-semibold",
             compact ? "text-[11px]" : "text-[13px]",
-            v === "liber" && "text-forest-800",
+            v === "liber" && "text-brand-800",
             v === "propus" && "text-violet-900",
           )}
         >
           {v === "liber" ? "Loc liber" : a.patient}
         </span>
         {short && (
-          <span className={cx("truncate text-[11px]", v === "incabinet" ? "text-forest-100" : "text-muted")}>
+          <span className={cx("truncate text-[11px]", v === "incabinet" ? "text-brand-100" : "text-muted")}>
             {compact ? hhmm(a.start) : `${hhmm(a.start)} · ${a.type}`}
           </span>
         )}
@@ -83,7 +83,7 @@ export function ApptBlock({
           <span
             className={cx(
               "ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-px text-[9px] font-bold",
-              v === "incabinet" ? "bg-white/15 text-white" : "bg-forest-50 text-forest-700 ring-1 ring-inset ring-forest-200",
+              v === "incabinet" ? "bg-white/15 text-white" : "bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200",
             )}
             title="Programat de asistentul AI"
           >
@@ -93,7 +93,7 @@ export function ApptBlock({
         )}
       </div>
       {!short && (
-        <p className={cx("truncate", compact ? "text-[10px]" : "text-[12px]", v === "incabinet" ? "text-forest-100" : "text-muted")}>
+        <p className={cx("truncate", compact ? "text-[10px]" : "text-[12px]", v === "incabinet" ? "text-brand-100" : "text-muted")}>
           {hhmm(a.start)}–{hhmm(a.start + a.duration)} · {v === "liber" ? a.type : a.type}
         </p>
       )}
@@ -101,7 +101,7 @@ export function ApptBlock({
         <p
           className={cx(
             "mt-1 text-[11px] font-medium",
-            v === "incabinet" && "text-forest-200",
+            v === "incabinet" && "text-brand-200",
             v === "propus" && "text-violet-700",
             v === "neconfirmat" && "text-amber-700",
             (v === "confirmat" || v === "finalizat" || v === "liber") && "text-muted",
@@ -169,7 +169,7 @@ export function DayColumn({ day, pxPerMin, compact }: { day: number; pxPerMin: n
     >
       {day === NOW.day && (
         <div
-          className="absolute inset-x-0 top-0 bg-cream-100/50"
+          className="absolute inset-x-0 top-0 bg-soft-100/50"
           style={{ height: (NOW.min - DAY_START) * pxPerMin }}
           aria-hidden
         />

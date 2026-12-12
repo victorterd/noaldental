@@ -6,7 +6,7 @@ import {
   BASE_SCHEDULE,
   INITIAL_LEADS,
   NOW_TIME,
-  RECEPTIONIST,
+  USER,
   leadToAppt,
   type Appt,
   type Automation,
@@ -74,7 +74,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
                 nextStep: "Asistentul trimite automat un reminder cu 24 de ore înainte.",
                 timeline: [
                   ...l.timeline,
-                  { when: `Azi, ${NOW_TIME}`, actor: "staff", text: `${RECEPTIONIST} (recepție) a confirmat programarea` },
+                  { when: `Azi, ${NOW_TIME}`, actor: "staff", text: `${USER.full} a confirmat programarea` },
                   { when: `Azi, ${NOW_TIME}`, actor: "ai", text: `Confirmare trimisă pacientului pe ${l.channel}` },
                 ],
               },
@@ -100,10 +100,10 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             ? l
             : {
                 ...l,
-                assignee: `${RECEPTIONIST} (recepție)`,
+                assignee: USER.full,
                 timeline: [
                   ...l.timeline,
-                  { when: `Azi, ${NOW_TIME}`, actor: "staff", text: `${RECEPTIONIST} (recepție) a preluat cazul` },
+                  { when: `Azi, ${NOW_TIME}`, actor: "staff", text: `${USER.full} a preluat cazul` },
                 ],
               },
         ),

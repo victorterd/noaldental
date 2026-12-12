@@ -86,7 +86,7 @@ export default function CommandPalette() {
 
   return (
     <div className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[12vh]">
-      <div className="absolute inset-0 bg-forest-950/35 backdrop-blur-[2px]" onClick={() => setPaletteOpen(false)} />
+      <div className="absolute inset-0 bg-brand-950/35 backdrop-blur-[2px]" onClick={() => setPaletteOpen(false)} />
       <div
         role="dialog"
         aria-label="Căutare"
@@ -117,7 +117,7 @@ export default function CommandPalette() {
             placeholder="Caută după nume, tratament, telefon…"
             className="h-14 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted"
           />
-          <kbd className="rounded-md bg-cream-100 px-1.5 py-0.5 text-[11px] text-muted">Esc</kbd>
+          <kbd className="rounded-md bg-soft-100 px-1.5 py-0.5 text-[11px] text-muted">Esc</kbd>
         </div>
         <div className="thin-scroll max-h-[420px] overflow-y-auto p-2">
           {items.length === 0 && <p className="px-3 py-8 text-center text-[14px] text-muted">Niciun rezultat pentru „{q}”.</p>}
@@ -136,13 +136,13 @@ export default function CommandPalette() {
                       onClick={i.run}
                       className={cx(
                         "flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left",
-                        idx === active ? "bg-forest-50" : "hover:bg-cream-50",
+                        idx === active ? "bg-brand-50" : "hover:bg-soft-50",
                       )}
                     >
                       {i.avatar ? (
                         <Avatar name={i.avatar} size={30} />
                       ) : (
-                        <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-cream-100">
+                        <span className="grid h-[30px] w-[30px] place-items-center rounded-full bg-soft-100">
                           <ArrowRight className="h-3.5 w-3.5 text-muted" />
                         </span>
                       )}

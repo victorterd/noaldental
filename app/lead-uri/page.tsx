@@ -22,7 +22,7 @@ function LeadCard({ l }: { l: Lead }) {
   return (
     <article
       className={cx(
-        "group rounded-2xl border border-line bg-white p-3.5 shadow-[0_1px_2px_rgba(20,40,30,0.04)] transition hover:-translate-y-0.5 hover:shadow-md",
+        "group rounded-2xl border border-line bg-white p-3.5 shadow-[0_1px_2px_rgba(16,40,70,0.05)] transition hover:-translate-y-0.5 hover:shadow-md",
         l.confirmedNow && "pop-in",
       )}
     >
@@ -111,7 +111,7 @@ export default function LeadUri() {
                 onClick={() => setView(k)}
                 className={cx(
                   "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition",
-                  view === k ? "bg-forest-800 text-white" : "text-muted hover:text-ink",
+                  view === k ? "bg-brand-800 text-white" : "text-muted hover:text-ink",
                 )}
               >
                 <Icon className="h-4 w-4" /> {label}
@@ -123,7 +123,7 @@ export default function LeadUri() {
 
       {/* Filtre */}
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex h-10 min-w-[240px] flex-1 items-center gap-2 rounded-xl bg-white px-3 ring-1 ring-line focus-within:ring-forest-600 sm:max-w-xs">
+        <label className="flex h-10 min-w-[240px] flex-1 items-center gap-2 rounded-xl bg-white px-3 ring-1 ring-line focus-within:ring-brand-600 sm:max-w-xs">
           <Search className="h-4 w-4 text-muted" />
           <input
             value={q}
@@ -141,7 +141,7 @@ export default function LeadUri() {
               onClick={() => setSource(s)}
               className={cx(
                 "rounded-lg px-3 py-1.5 text-[13px] font-medium transition",
-                source === s ? "bg-cream-100 text-ink" : "text-muted hover:text-ink",
+                source === s ? "bg-soft-100 text-ink" : "text-muted hover:text-ink",
               )}
             >
               {s === "toate" ? "Toate sursele" : s}
@@ -174,7 +174,7 @@ export default function LeadUri() {
             {STATUS_ORDER.map((s) => {
               const col = filtered.filter((l) => l.status === s);
               return (
-                <section key={s} aria-label={STATUS[s].label} className="flex flex-col rounded-[20px] bg-[#ece6d9]/60 p-2.5">
+                <section key={s} aria-label={STATUS[s].label} className="flex flex-col rounded-[20px] bg-[#e3ecf5]/60 p-2.5">
                   <header className="flex items-center justify-between px-1.5 pb-2.5 pt-1">
                     <span className="flex items-center gap-2 text-[13px] font-semibold">
                       <span className={cx("h-2 w-2 rounded-full", STATUS[s].dot)} /> {STATUS[s].label}
@@ -186,7 +186,7 @@ export default function LeadUri() {
                       <LeadCard key={l.id} l={l} />
                     ))}
                     {col.length === 0 && (
-                      <p className="rounded-2xl border border-dashed border-cream-300 px-3 py-6 text-center text-[12px] text-muted">
+                      <p className="rounded-2xl border border-dashed border-soft-300 px-3 py-6 text-center text-[12px] text-muted">
                         Niciun lead
                       </p>
                     )}
@@ -201,7 +201,7 @@ export default function LeadUri() {
           <div className="thin-scroll overflow-x-auto">
             <table className="w-full min-w-[960px] text-left text-[13px]">
               <thead>
-                <tr className="border-b border-line bg-cream-50 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <tr className="border-b border-line bg-soft-50 text-[11px] font-semibold uppercase tracking-wider text-muted">
                   <th className="px-5 py-3">Lead</th>
                   <th className="px-3 py-3">Tratament</th>
                   <th className="px-3 py-3">Sursă</th>
@@ -213,7 +213,7 @@ export default function LeadUri() {
               </thead>
               <tbody className="divide-y divide-line">
                 {filtered.map((l) => (
-                  <tr key={l.id} onClick={() => openLead(l.id)} className="cursor-pointer transition hover:bg-cream-50">
+                  <tr key={l.id} onClick={() => openLead(l.id)} className="cursor-pointer transition hover:bg-soft-50">
                     <td className="px-5 py-3">
                       <span className="flex items-center gap-3">
                         <Avatar name={l.name} size={32} />

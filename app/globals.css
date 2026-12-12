@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest-950: #0c2219;
-  --color-forest-900: #12301f;
-  --color-forest-800: #1a4430;
-  --color-forest-700: #245a40;
-  --color-forest-600: #2f7552;
-  --color-forest-500: #3f8d66;
-  --color-forest-200: #c6dccd;
-  --color-forest-100: #deebe1;
-  --color-forest-50: #eff5f0;
+  --color-brand-950: #0c3866;
+  --color-brand-900: #1561a6;
+  --color-brand-800: #1a6fbd;
+  --color-brand-700: #2280cf;
+  --color-brand-600: #3496de;
+  --color-brand-500: #6bbcf0;
+  --color-brand-200: #c4e3f8;
+  --color-brand-100: #e0f0fc;
+  --color-brand-50: #f0f8fe;
 
-  --color-cream-50: #fcfaf5;
-  --color-cream-100: #f6f2e9;
-  --color-cream-200: #ede6d7;
-  --color-cream-300: #e0d6c1;
-  --color-cream-400: #c9b993;
+  --color-soft-50: #f8fbfe;
+  --color-soft-100: #f0f6fc;
+  --color-soft-200: #e2ecf6;
+  --color-soft-300: #cfdeec;
+  --color-soft-400: #a7bfd5;
 
-  --color-line: #ebe5d8;
-  --color-ink: #17211c;
-  --color-muted: #69736d;
+  --color-line: #e1eaf3;
+  --color-ink: #10233a;
+  --color-muted: #5f7389;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  background: #f3efe5;
+  background: #eef4fa;
 }
 body {
   color: var(--color-ink);
@@ -33,7 +33,7 @@ body {
 
 .thin-scroll {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-cream-300) transparent;
+  scrollbar-color: var(--color-soft-300) transparent;
 }
 .no-scrollbar {
   scrollbar-width: none;
@@ -42,7 +42,7 @@ body {
 .hatch {
   background-image: repeating-linear-gradient(
     135deg,
-    rgba(36, 90, 64, 0.07) 0 6px,
+    rgba(34, 128, 207, 0.08) 0 6px,
     transparent 6px 12px
   );
 }
@@ -60,7 +60,7 @@ body {
 .fade-up { animation: fade-up 0.25s ease-out; }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(63, 141, 102, 0.55); }
+  0% { box-shadow: 0 0 0 0 rgba(107, 188, 240, 0.6); }
   80%, 100% { box-shadow: 0 0 0 7px rgba(63, 141, 102, 0); }
 }
 .live-dot { animation: pulse-ring 1.8s infinite; }

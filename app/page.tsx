@@ -22,7 +22,7 @@ import {
   CLINIC,
   NOW,
   NOW_LABEL,
-  RECEPTIONIST,
+  USER,
   REPORT,
   STATUS,
   STATUS_ORDER,
@@ -53,8 +53,8 @@ function Kpi({
       className={cx(
         "group h-full rounded-[20px] p-5 transition",
         accent
-          ? "bg-forest-900 text-white shadow-[0_8px_24px_-12px_rgba(18,48,31,0.6)]"
-          : "border border-line bg-white shadow-[0_1px_2px_rgba(20,40,30,0.04)]",
+          ? "bg-brand-900 text-white shadow-[0_8px_24px_-12px_rgba(21,97,166,0.55)]"
+          : "border border-line bg-white shadow-[0_1px_2px_rgba(16,40,70,0.05)]",
         href && "hover:-translate-y-0.5",
       )}
     >
@@ -62,16 +62,16 @@ function Kpi({
         <span
           className={cx(
             "grid h-9 w-9 place-items-center rounded-xl",
-            accent ? "bg-white/10 text-forest-200" : "bg-forest-50 text-forest-700",
+            accent ? "bg-white/10 text-brand-200" : "bg-brand-50 text-brand-700",
           )}
         >
           <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
         </span>
-        {href && <ArrowUpRight className={cx("h-4 w-4", accent ? "text-forest-200" : "text-muted")} />}
+        {href && <ArrowUpRight className={cx("h-4 w-4", accent ? "text-brand-200" : "text-muted")} />}
       </div>
-      <p className={cx("mt-4 text-[13px]", accent ? "text-forest-100/80" : "text-muted")}>{label}</p>
+      <p className={cx("mt-4 text-[13px]", accent ? "text-brand-100/80" : "text-muted")}>{label}</p>
       <p className="mt-0.5 text-[30px] font-semibold leading-tight tracking-[-0.02em] tabular-nums">{value}</p>
-      <p className={cx("mt-1 text-[12px]", accent ? "text-forest-200/80" : "text-muted")}>{hint}</p>
+      <p className={cx("mt-1 text-[12px]", accent ? "text-brand-200/80" : "text-muted")}>{hint}</p>
     </div>
   );
   return href ? <Link href={href}>{body}</Link> : body;
@@ -109,7 +109,7 @@ export default function Azi() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-[13px] text-muted">{NOW_LABEL}</p>
-          <h1 className="mt-1 text-[30px] font-semibold tracking-[-0.025em]">Bună dimineața, {RECEPTIONIST}</h1>
+          <h1 className="mt-1 text-[30px] font-semibold tracking-[-0.025em]">Bună dimineața, {USER.first}</h1>
           <p className="mt-1 max-w-2xl text-[14px] text-muted">
             De aseară, asistentul a răspuns la {todaysLeads.length + 2} cereri și a propus {proposed.length} programări.{" "}
             {decisions > 0 ? (
@@ -161,7 +161,7 @@ export default function Azi() {
             title="Agenda de azi"
             subtitle={`${WEEK[NOW.day].name}, ${WEEK[NOW.day].date} decembrie · ${CLINIC.doctor} · ${CLINIC.room}`}
             right={
-              <Link href="/agenda" className="flex items-center gap-1 text-[13px] font-medium text-forest-700 hover:underline">
+              <Link href="/agenda" className="flex items-center gap-1 text-[13px] font-medium text-brand-700 hover:underline">
                 Toată săptămâna <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             }
@@ -180,20 +180,20 @@ export default function Azi() {
 
         <div className="space-y-6">
           {/* Acum în cabinet */}
-          <section className="relative overflow-hidden rounded-[20px] bg-forest-900 p-5 text-white">
-            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-forest-600/30 blur-2xl" />
+          <section className="relative overflow-hidden rounded-[20px] bg-brand-900 p-5 text-white">
+            <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-brand-600/30 blur-2xl" />
             <div className="relative flex items-center justify-between">
-              <p className="flex items-center gap-2 text-[13px] font-semibold text-forest-100">
-                <span className="live-dot h-2 w-2 rounded-full bg-forest-500" /> Acum în cabinet
+              <p className="flex items-center gap-2 text-[13px] font-semibold text-brand-100">
+                <span className="live-dot h-2 w-2 rounded-full bg-brand-500" /> Acum în cabinet
               </p>
-              <span className="text-[12px] text-forest-200/80">{CLINIC.room}</span>
+              <span className="text-[12px] text-brand-200/80">{CLINIC.room}</span>
             </div>
             {current ? (
               <div className="relative mt-4 flex items-center gap-3">
                 <Avatar name={current.patient} size={44} />
                 <div className="min-w-0">
                   <p className="text-[18px] font-semibold">{current.patient}</p>
-                  <p className="text-[13px] text-forest-100/80">
+                  <p className="text-[13px] text-brand-100/80">
                     {current.type} · până la {hhmm(current.start + current.duration)}
                   </p>
                 </div>
@@ -202,12 +202,12 @@ export default function Azi() {
               <p className="relative mt-4 text-[15px]">Cabinet liber în acest moment.</p>
             )}
             <div className="relative mt-5 space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-forest-200/70">Urmează</p>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-200/70">Urmează</p>
               {upcoming.map((a) => (
                 <div key={a.id} className="flex items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-2">
                   <span className="w-11 text-[13px] font-semibold tabular-nums">{hhmm(a.start)}</span>
                   <span className="min-w-0 flex-1 truncate text-[13px]">
-                    {a.patient} <span className="text-forest-200/70">· {a.type}</span>
+                    {a.patient} <span className="text-brand-200/70">· {a.type}</span>
                   </span>
                   {a.status === "neconfirmat" && (
                     <span className="rounded-full bg-[#d08a1e]/20 px-2 py-0.5 text-[10px] font-semibold text-[#f0c27a]">
@@ -218,8 +218,8 @@ export default function Azi() {
               ))}
             </div>
             {freeSlots.length > 0 && (
-              <p className="relative mt-4 flex items-start gap-2 text-[12px] text-forest-100/80">
-                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-500" />
+              <p className="relative mt-4 flex items-start gap-2 text-[12px] text-brand-100/80">
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-500" />
                 {freeSlots.length} locuri libere azi ({freeSlots.map((s) => hhmm(s.start)).join(", ")}), oferite de asistent
                 pacienților din lista de așteptare.
               </p>
@@ -230,9 +230,9 @@ export default function Azi() {
           <Card>
             <CardHeader
               title="Necesită atenția ta"
-              subtitle="Asistentul a pregătit totul; decizia e a recepției."
+              subtitle="Asistentul a pregătit totul; decizia îți aparține."
               right={
-                <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#d08a1e] px-1.5 text-[12px] font-bold text-forest-950">
+                <span className="grid h-6 min-w-6 place-items-center rounded-full bg-[#d08a1e] px-1.5 text-[12px] font-bold text-brand-950">
                   {decisions}
                 </span>
               }
@@ -295,7 +295,7 @@ export default function Azi() {
             title="Pipeline lead-uri"
             subtitle={`${leads.length} lead-uri active în ultimele 72 de ore`}
             right={
-              <Link href="/lead-uri" className="flex items-center gap-1 text-[13px] font-medium text-forest-700 hover:underline">
+              <Link href="/lead-uri" className="flex items-center gap-1 text-[13px] font-medium text-brand-700 hover:underline">
                 Deschide <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             }
@@ -309,7 +309,7 @@ export default function Azi() {
             </div>
             <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
               {STATUS_ORDER.map((s) => (
-                <li key={s} className="rounded-xl bg-cream-50 px-3 py-2.5 ring-1 ring-inset ring-line">
+                <li key={s} className="rounded-xl bg-soft-50 px-3 py-2.5 ring-1 ring-inset ring-line">
                   <span className="flex items-center gap-1.5 text-[11px] text-muted">
                     <span className={cx("h-1.5 w-1.5 rounded-full", STATUS[s].dot)} /> {STATUS[s].short}
                   </span>
@@ -344,12 +344,12 @@ export default function Azi() {
           <CardHeader
             title={
               <span className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-forest-600" /> Ce a făcut asistentul azi
+                <Sparkles className="h-4 w-4 text-brand-600" /> Ce a făcut asistentul azi
               </span>
             }
-            subtitle="Fiecare acțiune e vizibilă și reversibilă de recepție."
+            subtitle="Fiecare acțiune e vizibilă și poate fi anulată de echipă."
             right={
-              <Link href="/asistent" className="flex items-center gap-1 text-[13px] font-medium text-forest-700 hover:underline">
+              <Link href="/asistent" className="flex items-center gap-1 text-[13px] font-medium text-brand-700 hover:underline">
                 Automatizări <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             }
@@ -362,7 +362,7 @@ export default function Azi() {
                   <span
                     className={cx(
                       "grid h-8 w-8 shrink-0 place-items-center rounded-full",
-                      e.kind === "handoff" ? "bg-rose-50 text-rose-600" : "bg-forest-50 text-forest-700",
+                      e.kind === "handoff" ? "bg-rose-50 text-rose-600" : "bg-brand-50 text-brand-700",
                     )}
                   >
                     <Icon className="h-3.5 w-3.5" />

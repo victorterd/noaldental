@@ -6,7 +6,7 @@ import { REPORT, SOURCE_COLOR } from "@/lib/data";
 import { Card, CardHeader, PageHeader, cx } from "@/components/ui";
 
 const SERIES = [
-  { key: "weeklyLeads" as const, label: "Cereri", color: "#1f8a5c" },
+  { key: "weeklyLeads" as const, label: "Cereri", color: "#2280cf" },
   { key: "weeklyBooked" as const, label: "Programări", color: "#d08a1e" },
 ];
 
@@ -78,18 +78,18 @@ function TrendChart() {
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="img" aria-label="Cereri și programări pe săptămână">
             {[0, 10, 20, 30, 40, 50].map((v) => (
               <g key={v}>
-                <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#efe9dd" strokeWidth={1} />
-                <text x={P.l - 8} y={y(v) + 4} textAnchor="end" fontSize={11} fill="#69736d">
+                <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#e6edf5" strokeWidth={1} />
+                <text x={P.l - 8} y={y(v) + 4} textAnchor="end" fontSize={11} fill="#61748a">
                   {v}
                 </text>
               </g>
             ))}
             {REPORT.weeks.map((w, i) => (
-              <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="#69736d">
+              <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="#61748a">
                 {w}
               </text>
             ))}
-            {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} stroke="#c9b993" strokeWidth={1} />}
+            {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} stroke="#a9bfd3" strokeWidth={1} />}
             {SERIES.map((s) => {
               const data = REPORT[s.key];
               const d = data.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
@@ -99,7 +99,7 @@ function TrendChart() {
                   <path d={area} fill={s.color} opacity={0.08} />
                   <path d={d} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
                   <circle cx={x(n - 1)} cy={y(data[n - 1])} r={4.5} fill={s.color} stroke="#fff" strokeWidth={2} />
-                  <text x={x(n - 1) + 10} y={y(data[n - 1]) + 4} fontSize={12} fill="#17211c" fontWeight={600}>
+                  <text x={x(n - 1) + 10} y={y(data[n - 1]) + 4} fontSize={12} fill="#10233a" fontWeight={600}>
                     {data[n - 1]} {s.label.toLowerCase()}
                   </text>
                   {hover !== null && (
@@ -123,7 +123,7 @@ function TrendChart() {
           </svg>
           {hover !== null && (
             <div
-              className="pointer-events-none absolute top-4 rounded-xl bg-forest-900 px-3 py-2 text-[12px] text-white shadow-lg"
+              className="pointer-events-none absolute top-4 rounded-xl bg-brand-900 px-3 py-2 text-[12px] text-white shadow-lg"
               style={{ left: `calc(${(x(hover) / W) * 100}% + ${hover > n / 2 ? -150 : 16}px)` }}
             >
               <p className="font-semibold">Săptămâna {REPORT.weeks[hover]}</p>
@@ -169,7 +169,7 @@ function SourceBars() {
               <span className="w-8 text-right text-[13px] font-semibold tabular-nums">{s.leads}</span>
             </div>
             {hover === s.source && (
-              <div className="absolute -top-2 right-12 z-10 rounded-xl bg-forest-900 px-3 py-2 text-[12px] text-white shadow-lg">
+              <div className="absolute -top-2 right-12 z-10 rounded-xl bg-brand-900 px-3 py-2 text-[12px] text-white shadow-lg">
                 {s.source}: {s.leads} cereri · {s.booked} programări · {Math.round((s.booked / s.leads) * 100)}% rată
               </div>
             )}
@@ -195,7 +195,7 @@ function Funnel() {
                 <span className="font-semibold text-ink tabular-nums">{f.value}</span>
               </span>
             </div>
-            <div className="h-5 rounded-r-[4px] bg-forest-600" style={{ width: `${(f.value / max) * 100}%`, opacity: 1 - i * 0.12 }} />
+            <div className="h-5 rounded-r-[4px] bg-brand-600" style={{ width: `${(f.value / max) * 100}%`, opacity: 1 - i * 0.12 }} />
           </li>
         ))}
       </ul>
@@ -216,10 +216,10 @@ export default function Rapoarte() {
       <PageHeader eyebrow="Date fictive pentru demo" title="Rapoarte" subtitle="Cum transformă asistentul cererile din reclame în pacienți." />
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {kpis.map(([label, value, hint], i) => (
-          <Card key={label} className={cx("p-5", i === 1 && "border-transparent !bg-forest-900 text-white")}>
-            <p className={cx("text-[13px]", i === 1 ? "text-forest-200" : "text-muted")}>{label}</p>
+          <Card key={label} className={cx("p-5", i === 1 && "border-transparent !bg-brand-900 text-white")}>
+            <p className={cx("text-[13px]", i === 1 ? "text-brand-200" : "text-muted")}>{label}</p>
             <p className="mt-1 text-[30px] font-semibold tracking-[-0.02em] tabular-nums">{value}</p>
-            <p className={cx("text-[12px]", i === 1 ? "text-forest-200/80" : "text-muted")}>{hint}</p>
+            <p className={cx("text-[12px]", i === 1 ? "text-brand-200/80" : "text-muted")}>{hint}</p>
           </Card>
         ))}
       </div>

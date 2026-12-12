@@ -48,7 +48,7 @@ function PacientiInner() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map((s) => (
           <Card key={s.label} className="flex items-center gap-4 p-4">
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-forest-50 text-forest-700">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-50 text-brand-700">
               <s.icon className="h-5 w-5" strokeWidth={1.8} />
             </span>
             <div>
@@ -72,15 +72,15 @@ function PacientiInner() {
                 onClick={() => setTab(t.key)}
                 className={cx(
                   "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition",
-                  tab === t.key ? "bg-forest-800 text-white" : "text-muted hover:bg-cream-100 hover:text-ink",
+                  tab === t.key ? "bg-brand-800 text-white" : "text-muted hover:bg-soft-100 hover:text-ink",
                 )}
               >
                 {t.label}
-                <span className={cx("text-[11px]", tab === t.key ? "text-forest-200" : "text-muted/70")}>{count(t.key)}</span>
+                <span className={cx("text-[11px]", tab === t.key ? "text-brand-200" : "text-muted/70")}>{count(t.key)}</span>
               </button>
             ))}
           </div>
-          <label className="ml-auto flex h-9 min-w-[220px] items-center gap-2 rounded-xl bg-cream-50 px-3 ring-1 ring-line focus-within:ring-forest-600">
+          <label className="ml-auto flex h-9 min-w-[220px] items-center gap-2 rounded-xl bg-soft-50 px-3 ring-1 ring-line focus-within:ring-brand-600">
             <Search className="h-4 w-4 text-muted" />
             <input
               value={q}
@@ -93,7 +93,7 @@ function PacientiInner() {
         <div className="thin-scroll overflow-x-auto">
           <table className="w-full min-w-[1000px] text-left text-[13px]">
             <thead>
-              <tr className="border-b border-line bg-cream-50 text-[11px] font-semibold uppercase tracking-wider text-muted">
+              <tr className="border-b border-line bg-soft-50 text-[11px] font-semibold uppercase tracking-wider text-muted">
                 <th className="px-5 py-3">Pacient</th>
                 <th className="px-3 py-3">Ultima vizită</th>
                 <th className="px-3 py-3">Următoarea programare</th>
@@ -106,7 +106,7 @@ function PacientiInner() {
               {rows.map((p) => {
                 const st = PATIENT_STATUS[p.status];
                 return (
-                  <tr key={p.id} className="transition hover:bg-cream-50">
+                  <tr key={p.id} className="transition hover:bg-soft-50">
                     <td className="px-5 py-3">
                       <span className="flex items-center gap-3">
                         <Avatar name={p.name} size={34} />
@@ -123,8 +123,8 @@ function PacientiInner() {
                     <td className="px-3 py-3">
                       <span className="block">{p.plan}</span>
                       {p.progress > 0 && (
-                        <span className="mt-1.5 block h-1.5 w-28 overflow-hidden rounded-full bg-cream-200">
-                          <span className="block h-full rounded-full bg-forest-600" style={{ width: `${p.progress * 100}%` }} />
+                        <span className="mt-1.5 block h-1.5 w-28 overflow-hidden rounded-full bg-soft-200">
+                          <span className="block h-full rounded-full bg-brand-600" style={{ width: `${p.progress * 100}%` }} />
                         </span>
                       )}
                     </td>
@@ -135,7 +135,7 @@ function PacientiInner() {
                     </td>
                     <td className="px-5 py-3">
                       <span className="flex items-start gap-1.5 text-[12px] text-muted">
-                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-forest-600" /> {p.aiNote}
+                        <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-600" /> {p.aiNote}
                       </span>
                     </td>
                   </tr>

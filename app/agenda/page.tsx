@@ -50,7 +50,7 @@ function AgendaInner() {
                   onClick={() => setView(k)}
                   className={cx(
                     "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition",
-                    view === k ? "bg-forest-800 text-white" : "text-muted hover:text-ink",
+                    view === k ? "bg-brand-800 text-white" : "text-muted hover:text-ink",
                   )}
                 >
                   <Icon className="h-4 w-4" /> {label}
@@ -79,11 +79,11 @@ function AgendaInner() {
               aria-pressed={active}
               className={cx(
                 "rounded-2xl p-3 text-left transition sm:p-4",
-                active ? "bg-forest-900 text-white shadow-lg" : "border border-line bg-white hover:border-cream-400",
+                active ? "bg-brand-900 text-white shadow-lg" : "border border-line bg-white hover:border-soft-400",
               )}
             >
               <div className="flex items-center justify-between">
-                <span className={cx("text-[12px] font-medium", active ? "text-forest-200" : "text-muted")}>
+                <span className={cx("text-[12px] font-medium", active ? "text-brand-200" : "text-muted")}>
                   {d.name}
                   {i === NOW.day && " · azi"}
                 </span>
@@ -97,14 +97,14 @@ function AgendaInner() {
                 )}
               </div>
               <p className="mt-1 text-[22px] font-semibold leading-none sm:text-[26px]">{d.date}</p>
-              <p className={cx("mt-2 text-[12px]", active ? "text-forest-100/80" : "text-muted")}>{count} programări</p>
-              <div className={cx("mt-2 h-1.5 overflow-hidden rounded-full", active ? "bg-white/15" : "bg-cream-200")}>
+              <p className={cx("mt-2 text-[12px]", active ? "text-brand-100/80" : "text-muted")}>{count} programări</p>
+              <div className={cx("mt-2 h-1.5 overflow-hidden rounded-full", active ? "bg-white/15" : "bg-soft-200")}>
                 <div
-                  className={cx("h-full rounded-full", active ? "bg-forest-500" : "bg-forest-600")}
+                  className={cx("h-full rounded-full", active ? "bg-brand-500" : "bg-brand-600")}
                   style={{ width: `${occ}%` }}
                 />
               </div>
-              <p className={cx("mt-1 text-[11px] tabular-nums", active ? "text-forest-200/80" : "text-muted")}>ocupare {occ}%</p>
+              <p className={cx("mt-1 text-[11px] tabular-nums", active ? "text-brand-200/80" : "text-muted")}>ocupare {occ}%</p>
             </button>
           );
         })}
@@ -117,7 +117,7 @@ function AgendaInner() {
           </span>
         ))}
         <span className="flex items-center gap-1.5 text-[12px] text-muted">
-          <Sparkles className="h-3.5 w-3.5 text-forest-700" /> Programat de asistent
+          <Sparkles className="h-3.5 w-3.5 text-brand-700" /> Programat de asistent
         </span>
       </div>
 
@@ -127,8 +127,8 @@ function AgendaInner() {
             <div className="min-w-[900px]">
               <div className="sticky top-0 z-10 flex border-b border-line bg-white pl-12 pr-3">
                 {WEEK.map((d, i) => (
-                  <div key={d.name} className={cx("flex-1 border-l border-line px-3 py-3", i === NOW.day && "bg-forest-50/60")}>
-                    <p className={cx("text-[13px] font-semibold", i === NOW.day && "text-forest-700")}>
+                  <div key={d.name} className={cx("flex-1 border-l border-line px-3 py-3", i === NOW.day && "bg-brand-50/60")}>
+                    <p className={cx("text-[13px] font-semibold", i === NOW.day && "text-brand-700")}>
                       {d.name} {i === NOW.day && <span className="font-normal text-muted">· azi</span>}
                     </p>
                     <p className="text-[12px] text-muted">{d.date} decembrie</p>
@@ -164,7 +164,7 @@ function AgendaInner() {
                   disabled={day === 0}
                   onClick={() => setDay((d) => d - 1)}
                   aria-label="Ziua anterioară"
-                  className="grid h-9 w-9 place-items-center rounded-xl ring-1 ring-line hover:bg-cream-50 disabled:opacity-40"
+                  className="grid h-9 w-9 place-items-center rounded-xl ring-1 ring-line hover:bg-soft-50 disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -173,7 +173,7 @@ function AgendaInner() {
                   disabled={day === 4}
                   onClick={() => setDay((d) => d + 1)}
                   aria-label="Ziua următoare"
-                  className="grid h-9 w-9 place-items-center rounded-xl ring-1 ring-line hover:bg-cream-50 disabled:opacity-40"
+                  className="grid h-9 w-9 place-items-center rounded-xl ring-1 ring-line hover:bg-soft-50 disabled:opacity-40"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -198,7 +198,7 @@ function AgendaInner() {
                       type="button"
                       disabled={!a.leadId}
                       onClick={() => a.leadId && openLead(a.leadId)}
-                      className={cx("flex w-full items-center gap-3 px-5 py-2.5 text-left", a.leadId && "hover:bg-cream-50")}
+                      className={cx("flex w-full items-center gap-3 px-5 py-2.5 text-left", a.leadId && "hover:bg-soft-50")}
                     >
                       <span className={cx("w-11 text-[13px] font-semibold tabular-nums", v === "finalizat" && "text-muted")}>
                         {hhmm(a.start)}
@@ -215,11 +215,11 @@ function AgendaInner() {
                         className={cx(
                           "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold",
                           v === "confirmat" && "bg-emerald-50 text-emerald-800",
-                          v === "finalizat" && "bg-cream-100 text-muted",
-                          v === "incabinet" && "bg-forest-800 text-white",
+                          v === "finalizat" && "bg-soft-100 text-muted",
+                          v === "incabinet" && "bg-brand-800 text-white",
                           v === "neconfirmat" && "bg-amber-50 text-amber-800",
                           v === "propus" && "bg-violet-50 text-violet-800",
-                          v === "liber" && "bg-forest-50 text-forest-700",
+                          v === "liber" && "bg-brand-50 text-brand-700",
                         )}
                       >
                         {
