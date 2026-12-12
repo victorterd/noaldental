@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-950: #0e2219;
+  --color-forest-900: #143024;
+  --color-forest-800: #1c4232;
+  --color-forest-700: #285841;
+  --color-forest-600: #367052;
+  --color-forest-200: #c9dccd;
+  --color-forest-100: #dfeadf;
+  --color-forest-50: #eef4ee;
+
+  --color-cream-50: #fdfbf6;
+  --color-cream-100: #f7f2e8;
+  --color-cream-200: #efe6d4;
+  --color-cream-300: #e2d5bb;
+  --color-cream-400: #cdbb98;
+
+  --color-ink: #1d2621;
+  --color-muted: #5f6b63;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--color-cream-100);
+  color: var(--color-ink);
+}
+
+.chat-wallpaper {
+  background-color: #efe7d8;
+  background-image: radial-gradient(rgba(20, 48, 36, 0.07) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-cream-400) transparent;
+}
+
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.typing-dot { animation: typing 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes pop {
+  0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(217, 167, 72, 0.7); }
+  60% { transform: scale(1.01); box-shadow: 0 0 0 8px rgba(217, 167, 72, 0); }
+  100% { transform: scale(1); }
+}
+.pop-in { animation: pop 0.9s ease-out 2; }
