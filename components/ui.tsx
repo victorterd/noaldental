@@ -7,7 +7,7 @@ export function cx(...c: (string | false | null | undefined)[]) {
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cx("rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(16,40,70,0.05)]", className)}>
+    <div className={cx("rounded-[20px] border border-line bg-white shadow-[0_1px_2px_rgba(0,40,36,0.05)]", className)}>
       {children}
     </div>
   );
@@ -62,7 +62,7 @@ export function SourceTag({ source, channel }: { source: Source; channel?: strin
 }
 
 const AVATAR_TONES = [
-  "bg-[#dcecfa] text-[#1a5f9e]",
+  "bg-[#d6efec] text-[#17706a]",
   "bg-[#f3e7d3] text-[#80551a]",
   "bg-[#e2eaf5] text-[#2c5687]",
   "bg-[#efe4f2] text-[#6b3f80]",
@@ -87,7 +87,7 @@ export function AIChip({ label = "AI", className }: { label?: string; className?
   return (
     <span
       className={cx(
-        "inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#e0f0fc] to-[#ebf4fb] px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 ring-1 ring-inset ring-brand-200",
+        "inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#d9f0ee] to-[#ebf7f6] px-1.5 py-0.5 text-[10px] font-semibold text-brand-700 ring-1 ring-inset ring-brand-200",
         className,
       )}
     >

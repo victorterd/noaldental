@@ -18,3 +18,20 @@ Pagini:
 
 „Confirmă programarea” schimbă statusul în „Confirmat”, adaugă evenimentele în istoric și pune programarea în agendă.
 Căutare globală: ⌘K / Ctrl+K. Datele se resetează la reîncărcare.
+
+## Landing page pentru campanii: `/programare`
+
+Conținut, fotografii și logo preluate de pe noal.ro (în `public/noal/`). Culori de brand: turcoaz `#49bfb5`, petrol `#00403a`.
+
+Variante după tratament (titlu, text, imagine, tratament preselectat, mesaj WhatsApp precompletat):
+
+- `/programare` (general)
+- `/programare?tratament=implant`
+- `/programare?tratament=ortodontie`
+- `/programare?tratament=estetica`
+- `/programare?tratament=profilaxie`
+- `/programare?tratament=pedodontie`
+
+Parametrii `utm_*`, `fbclid` și `gclid` sunt citiți și puși în câmpuri ascunse în formular.
+Formularul validează numele, telefonul și acordul GDPR, dar **nu trimite încă datele nicăieri**: trebuie legat de CRM sau de un webhook.
+Butoanele WhatsApp deschid `wa.me/40747185185` cu un mesaj precompletat.

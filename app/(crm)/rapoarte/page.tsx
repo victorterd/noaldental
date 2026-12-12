@@ -6,7 +6,7 @@ import { REPORT, SOURCE_COLOR } from "@/lib/data";
 import { Card, CardHeader, PageHeader, cx } from "@/components/ui";
 
 const SERIES = [
-  { key: "weeklyLeads" as const, label: "Cereri", color: "#2280cf" },
+  { key: "weeklyLeads" as const, label: "Cereri", color: "#0f8f84" },
   { key: "weeklyBooked" as const, label: "Programări", color: "#d08a1e" },
 ];
 
@@ -78,18 +78,18 @@ function TrendChart() {
           <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="block" role="img" aria-label="Cereri și programări pe săptămână">
             {[0, 10, 20, 30, 40, 50].map((v) => (
               <g key={v}>
-                <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#e6edf5" strokeWidth={1} />
-                <text x={P.l - 8} y={y(v) + 4} textAnchor="end" fontSize={11} fill="#61748a">
+                <line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#e2eded" strokeWidth={1} />
+                <text x={P.l - 8} y={y(v) + 4} textAnchor="end" fontSize={11} fill="#5c7270">
                   {v}
                 </text>
               </g>
             ))}
             {REPORT.weeks.map((w, i) => (
-              <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="#61748a">
+              <text key={w} x={x(i)} y={H - 8} textAnchor="middle" fontSize={11} fill="#5c7270">
                 {w}
               </text>
             ))}
-            {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} stroke="#a9bfd3" strokeWidth={1} />}
+            {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={P.t} y2={H - P.b} stroke="#a3bdbc" strokeWidth={1} />}
             {SERIES.map((s) => {
               const data = REPORT[s.key];
               const d = data.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ");
@@ -99,7 +99,7 @@ function TrendChart() {
                   <path d={area} fill={s.color} opacity={0.08} />
                   <path d={d} fill="none" stroke={s.color} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
                   <circle cx={x(n - 1)} cy={y(data[n - 1])} r={4.5} fill={s.color} stroke="#fff" strokeWidth={2} />
-                  <text x={x(n - 1) + 10} y={y(data[n - 1]) + 4} fontSize={12} fill="#10233a" fontWeight={600}>
+                  <text x={x(n - 1) + 10} y={y(data[n - 1]) + 4} fontSize={12} fill="#0f2624" fontWeight={600}>
                     {data[n - 1]} {s.label.toLowerCase()}
                   </text>
                   {hover !== null && (

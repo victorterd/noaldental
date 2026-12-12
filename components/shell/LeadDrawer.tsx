@@ -50,10 +50,10 @@ export default function LeadDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label={`Fișa lead-ului ${lead.name}`}
-        className="slide-in thin-scroll absolute inset-y-0 right-0 flex w-full max-w-[540px] flex-col overflow-y-auto bg-[#f7fafd] shadow-2xl"
+        className="slide-in thin-scroll absolute inset-y-0 right-0 flex w-full max-w-[540px] flex-col overflow-y-auto bg-[#f6fafa] shadow-2xl"
       >
         {/* Antet */}
-        <div className="sticky top-0 z-10 border-b border-line bg-[#f7fafd]/95 px-6 pb-4 pt-5 backdrop-blur">
+        <div className="sticky top-0 z-10 border-b border-line bg-[#f6fafa]/95 px-6 pb-4 pt-5 backdrop-blur">
           <div className="flex items-start gap-4">
             <Avatar name={lead.name} size={52} />
             <div className="min-w-0 flex-1">
@@ -97,7 +97,7 @@ export default function LeadDrawer() {
 
         <div className="space-y-5 px-6 py-5">
           {/* Rezumat AI */}
-          <section className="rounded-2xl bg-gradient-to-br from-[#dff0fc] via-[#ecf6fd] to-[#f6fafe] p-5 ring-1 ring-inset ring-brand-200/70">
+          <section className="rounded-2xl bg-gradient-to-br from-[#d9f0ee] via-[#eaf6f5] to-[#f6fbfb] p-5 ring-1 ring-inset ring-brand-200/70">
             <div className="flex items-center justify-between">
               <h3 className="flex items-center gap-2 text-[13px] font-semibold text-brand-800">
                 <Sparkles className="h-4 w-4" /> Rezumatul asistentului
@@ -239,7 +239,7 @@ export default function LeadDrawer() {
                 const Icon = A.icon;
                 return (
                   <li key={i} className={cx("relative flex gap-3", i === lead.timeline.length - 1 && lead.confirmedNow && "fade-up")}>
-                    <span className={cx("relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ring-4 ring-[#f7fafd]", A.cls)}>
+                    <span className={cx("relative z-10 grid h-8 w-8 shrink-0 place-items-center rounded-full ring-4 ring-[#f6fafa]", A.cls)}>
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     <div className="pt-1">

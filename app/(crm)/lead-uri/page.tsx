@@ -22,7 +22,7 @@ function LeadCard({ l }: { l: Lead }) {
   return (
     <article
       className={cx(
-        "group rounded-2xl border border-line bg-white p-3.5 shadow-[0_1px_2px_rgba(16,40,70,0.05)] transition hover:-translate-y-0.5 hover:shadow-md",
+        "group rounded-2xl border border-line bg-white p-3.5 shadow-[0_1px_2px_rgba(0,40,36,0.05)] transition hover:-translate-y-0.5 hover:shadow-md",
         l.confirmedNow && "pop-in",
       )}
     >
@@ -174,7 +174,7 @@ export default function LeadUri() {
             {STATUS_ORDER.map((s) => {
               const col = filtered.filter((l) => l.status === s);
               return (
-                <section key={s} aria-label={STATUS[s].label} className="flex flex-col rounded-[20px] bg-[#e3ecf5]/60 p-2.5">
+                <section key={s} aria-label={STATUS[s].label} className="flex flex-col rounded-[20px] bg-[#e2eded]/60 p-2.5">
                   <header className="flex items-center justify-between px-1.5 pb-2.5 pt-1">
                     <span className="flex items-center gap-2 text-[13px] font-semibold">
                       <span className={cx("h-2 w-2 rounded-full", STATUS[s].dot)} /> {STATUS[s].label}

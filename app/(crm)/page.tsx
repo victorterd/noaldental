@@ -53,8 +53,8 @@ function Kpi({
       className={cx(
         "group h-full rounded-[20px] p-5 transition",
         accent
-          ? "bg-brand-900 text-white shadow-[0_8px_24px_-12px_rgba(21,97,166,0.55)]"
-          : "border border-line bg-white shadow-[0_1px_2px_rgba(16,40,70,0.05)]",
+          ? "bg-brand-900 text-white shadow-[0_8px_24px_-12px_rgba(0,64,58,0.5)]"
+          : "border border-line bg-white shadow-[0_1px_2px_rgba(0,40,36,0.05)]",
         href && "hover:-translate-y-0.5",
       )}
     >

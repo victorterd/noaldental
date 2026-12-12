@@ -1,31 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-950: #0c3866;
-  --color-brand-900: #1561a6;
-  --color-brand-800: #1a6fbd;
-  --color-brand-700: #2280cf;
-  --color-brand-600: #3496de;
-  --color-brand-500: #6bbcf0;
-  --color-brand-200: #c4e3f8;
-  --color-brand-100: #e0f0fc;
-  --color-brand-50: #f0f8fe;
+  /* Culorile Noal (noal.ro): turcoaz #49bfb5, petrol #00403a, #2a6266, #cdeaeb */
+  --color-brand-950: #00403a;
+  --color-brand-900: #0b5a54;
+  --color-brand-800: #17706a;
+  --color-brand-700: #1f857c;
+  --color-brand-600: #2fa69c;
+  --color-brand-500: #49bfb5;
+  --color-brand-200: #b4e3df;
+  --color-brand-100: #cdeaeb;
+  --color-brand-50: #ebf7f6;
 
-  --color-soft-50: #f8fbfe;
-  --color-soft-100: #f0f6fc;
-  --color-soft-200: #e2ecf6;
-  --color-soft-300: #cfdeec;
-  --color-soft-400: #a7bfd5;
+  --color-soft-50: #f8fbfb;
+  --color-soft-100: #f0f6f6;
+  --color-soft-200: #e2eded;
+  --color-soft-300: #cfdfdf;
+  --color-soft-400: #a3bdbc;
 
-  --color-line: #e1eaf3;
-  --color-ink: #10233a;
-  --color-muted: #5f7389;
+  --color-line: #e0eaea;
+  --color-ink: #0f2624;
+  --color-muted: #5c7270;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
-  background: #eef4fa;
+  background: #ffffff;
 }
 body {
   color: var(--color-ink);
@@ -42,7 +44,7 @@ body {
 .hatch {
   background-image: repeating-linear-gradient(
     135deg,
-    rgba(34, 128, 207, 0.08) 0 6px,
+    rgba(31, 133, 124, 0.08) 0 6px,
     transparent 6px 12px
   );
 }
@@ -60,7 +62,7 @@ body {
 .fade-up { animation: fade-up 0.25s ease-out; }
 
 @keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(107, 188, 240, 0.6); }
+  0% { box-shadow: 0 0 0 0 rgba(73, 191, 181, 0.6); }
   80%, 100% { box-shadow: 0 0 0 7px rgba(63, 141, 102, 0); }
 }
 .live-dot { animation: pulse-ring 1.8s infinite; }

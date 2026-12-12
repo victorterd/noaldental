@@ -34,16 +34,10 @@ const NAV = [
 
 function Logo() {
   return (
-    <div className="flex items-center gap-2.5">
-      <span className="grid h-9 w-9 place-items-center rounded-xl bg-white text-brand-800 shadow-sm">
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden>
-          <path d="M7.5 3C5 3 3.5 5 3.5 7.6c0 2.4.9 4 1.6 6 .6 1.9.8 4.4 1.4 5.9.3.9.8 1.5 1.5 1.5 1.3 0 1.5-2 1.9-3.7.3-1.3.8-2.3 2.1-2.3s1.8 1 2.1 2.3c.4 1.7.6 3.7 1.9 3.7.7 0 1.2-.6 1.5-1.5.6-1.5.8-4 1.4-5.9.7-2 1.6-3.6 1.6-6C20.5 5 19 3 16.5 3c-1.9 0-2.9 1-4.5 1S9.4 3 7.5 3Z" />
-        </svg>
-      </span>
-      <div className="leading-tight">
-        <p className="text-[15px] font-semibold text-white">Noal Dental</p>
-        <p className="text-[11px] text-brand-200/80">Clinic · {CLINIC.city}</p>
-      </div>
+    <div>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/noal/logo-white.png" alt="Noal Dental Clinic" className="h-11 w-auto" />
+      <p className="mt-1 text-[11px] text-brand-100/80">CRM · {CLINIC.city}</p>
     </div>
   );
 }
@@ -54,7 +48,7 @@ function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const attention = leads.filter((l) => l.status === "propusa" || (l.status === "receptie" && !l.assignee)).length;
 
   return (
-    <div className="flex h-full flex-col bg-gradient-to-b from-brand-800 via-brand-900 to-brand-950 px-3 py-5 text-brand-100">
+    <div className="flex h-full flex-col bg-gradient-to-b from-brand-700 via-brand-800 to-brand-950 px-3 py-5 text-brand-100">
       <div className="px-2">
         <Logo />
       </div>
@@ -128,7 +122,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
   const items = leads.filter((l) => l.status === "propusa" || (l.status === "receptie" && !l.assignee));
 
   return (
-    <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line/80 bg-[#eef4fa]/85 px-4 py-3 backdrop-blur sm:px-8">
+    <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-line/80 bg-[#eef5f5]/85 px-4 py-3 backdrop-blur sm:px-8">
       <button
         type="button"
         onClick={onMenu}
@@ -164,7 +158,7 @@ function Topbar({ onMenu }: { onMenu: () => void }) {
           >
             <Bell className="h-[18px] w-[18px]" />
             {items.length > 0 && (
-              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#d08a1e] px-1 text-[10px] font-bold text-brand-950 ring-2 ring-[#eef4fa]">
+              <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#d08a1e] px-1 text-[10px] font-bold text-brand-950 ring-2 ring-[#eef5f5]">
                 {items.length}
               </span>
             )}
