@@ -4,7 +4,7 @@
 export const NOW = { day: 0, min: 10 * 60 + 24 };
 export const NOW_LABEL = "Luni, 14 decembrie 2026";
 export const NOW_TIME = "10:24";
-export const USER = { first: "Carmen", full: "dr. Carmen Cirstea", initials: "CC", role: "Medic · administrator clinică" };
+export const USER = { first: "Carmen", full: "dr. Carmen Cîrstea", initials: "CC", role: "Medic · administrator clinică" };
 
 export const DAY_START = 9 * 60;
 export const DAY_END = 20 * 60;
@@ -22,7 +22,7 @@ export const WEEK = [
 export const CLINIC = {
   name: "Noal Dental Clinic",
   city: "București",
-  doctor: "dr. Carmen Cirstea",
+  doctor: "dr. Carmen Cîrstea",
   room: "Cabinetul Noal",
 };
 
@@ -144,7 +144,7 @@ export const INITIAL_LEADS: Lead[] = [
       { label: "Preferință orar", value: "După-amiaza" },
       { label: "Urgență", value: "Nesemnalată" },
     ],
-    nextStep: "Când pacientul răspunde, asistentul propune un interval după-amiaza la dr. Carmen Cirstea.",
+    nextStep: "Când pacientul răspunde, asistentul propune un interval după-amiaza la dr. Carmen Cîrstea.",
     timeline: [
       { when: "10:19", actor: "lead", text: "Formular completat: „Aș dori o programare pentru o coroană. Prefer după-amiaza.”" },
       { when: "10:19", actor: "ai", text: "Mesaj de bun venit trimis pe WhatsApp în 9 secunde" },
@@ -164,7 +164,7 @@ export const INITIAL_LEADS: Lead[] = [
     responseSec: 18,
     score: 84,
     summary:
-      "29 de ani, vrea aparat dentar. Poate veni doar după ora 17. Asistentul a găsit loc miercuri la 17:00 la dr. Carmen Cirstea și a trimis propunerea către recepție.",
+      "29 de ani, vrea aparat dentar. Poate veni doar după ora 17. Asistentul a găsit loc miercuri la 17:00 la dr. Carmen Cîrstea și a trimis propunerea către recepție.",
     facts: [
       { label: "Interes", value: "Ortodonție, adult" },
       { label: "Pacient", value: "Nou" },
@@ -175,7 +175,7 @@ export const INITIAL_LEADS: Lead[] = [
     timeline: [
       { when: "10:12", actor: "lead", text: "Mesaj din reclama de ortodonție pe Instagram" },
       { when: "10:12", actor: "ai", text: "Răspuns în 18 secunde, a întrebat de disponibilitate" },
-      { when: "10:14", actor: "ai", text: "A propus miercuri, 16 decembrie, 17:00, dr. Carmen Cirstea" },
+      { when: "10:14", actor: "ai", text: "A propus miercuri, 16 decembrie, 17:00, dr. Carmen Cîrstea" },
       { when: "10:15", actor: "lead", text: "A acceptat intervalul propus" },
     ],
     appointment: { day: 2, start: 17 * 60, duration: 45, type: "Consultație de ortodonție" },
@@ -234,7 +234,7 @@ export const INITIAL_LEADS: Lead[] = [
     timeline: [
       { when: "09:31", actor: "lead", text: "A cerut o programare pentru detartraj" },
       { when: "09:31", actor: "ai", text: "Răspuns în 12 secunde, a recunoscut pacienta din fișă" },
-      { when: "09:33", actor: "ai", text: "A propus joi, 17 decembrie, 12:30, dr. Carmen Cirstea" },
+      { when: "09:33", actor: "ai", text: "A propus joi, 17 decembrie, 12:30, dr. Carmen Cîrstea" },
       { when: "09:34", actor: "lead", text: "A acceptat intervalul propus" },
     ],
     appointment: { day: 3, start: 12 * 60 + 30, duration: 60, type: "Igienizare profesională" },
@@ -264,7 +264,7 @@ export const INITIAL_LEADS: Lead[] = [
     timeline: [
       { when: "09:12", actor: "lead", text: "Mesaj pe Messenger pentru fiica ei de 11 ani" },
       { when: "09:12", actor: "ai", text: "Răspuns în 14 secunde, a întrebat vârsta și programul" },
-      { when: "09:16", actor: "ai", text: "A propus vineri, 18 decembrie, 16:00, dr. Carmen Cirstea" },
+      { when: "09:16", actor: "ai", text: "A propus vineri, 18 decembrie, 16:00, dr. Carmen Cîrstea" },
       { when: "09:18", actor: "lead", text: "A acceptat intervalul propus" },
     ],
     appointment: { day: 4, start: 16 * 60, duration: 45, type: "Consultație de ortodonție copii" },
@@ -294,7 +294,7 @@ export const INITIAL_LEADS: Lead[] = [
     timeline: [
       { when: "08:42", actor: "lead", text: "Mesaj din reclama de implant pe Facebook" },
       { when: "08:42", actor: "ai", text: "Răspuns în 14 secunde" },
-      { when: "08:48", actor: "ai", text: "A propus marți, 15 decembrie, 10:00, dr. Carmen Cirstea" },
+      { when: "08:48", actor: "ai", text: "A propus marți, 15 decembrie, 10:00, dr. Carmen Cîrstea" },
       { when: "09:03", actor: "staff", text: "Recepția a confirmat programarea" },
       { when: "09:03", actor: "ai", text: "Confirmare trimisă pacientului pe WhatsApp" },
     ],
@@ -383,7 +383,7 @@ export const INITIAL_LEADS: Lead[] = [
     timeline: [
       { when: "Ieri, 16:30", actor: "lead", text: "Formular completat pe pagina de albire" },
       { when: "Ieri, 16:30", actor: "ai", text: "Răspuns în 24 de secunde" },
-      { when: "Ieri, 16:41", actor: "ai", text: "A propus vineri, 18 decembrie, 10:00, dr. Carmen Cirstea" },
+      { when: "Ieri, 16:41", actor: "ai", text: "A propus vineri, 18 decembrie, 10:00, dr. Carmen Cîrstea" },
       { when: "Azi, 08:15", actor: "staff", text: "Recepția a confirmat programarea" },
     ],
     appointment: { day: 4, start: 10 * 60, duration: 90, type: "Albire în cabinet" },
@@ -402,7 +402,7 @@ export const INITIAL_LEADS: Lead[] = [
     responseSec: 31,
     score: 89,
     summary:
-      "Nu a mai fost la dentist de mult și vrea un control general. Programată azi la 15:00 la dr. Carmen Cirstea, confirmată de recepție.",
+      "Nu a mai fost la dentist de mult și vrea un control general. Programată azi la 15:00 la dr. Carmen Cîrstea, confirmată de recepție.",
     facts: [
       { label: "Interes", value: "Control general" },
       { label: "Pacient", value: "Nou" },
@@ -413,7 +413,7 @@ export const INITIAL_LEADS: Lead[] = [
     timeline: [
       { when: "Ieri, 19:05", actor: "lead", text: "Mesaj pe Messenger, reclama de control anual" },
       { when: "Ieri, 19:05", actor: "ai", text: "Răspuns în 31 de secunde" },
-      { when: "Ieri, 19:08", actor: "ai", text: "A propus luni, 14 decembrie, 15:00, dr. Carmen Cirstea" },
+      { when: "Ieri, 19:08", actor: "ai", text: "A propus luni, 14 decembrie, 15:00, dr. Carmen Cîrstea" },
       { when: "Azi, 08:30", actor: "staff", text: "Recepția a confirmat programarea" },
       { when: "Azi, 09:00", actor: "ai", text: "Reminder trimis, pacienta a răspuns „Ne vedem!”" },
     ],
